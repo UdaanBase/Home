@@ -512,16 +512,26 @@ Please guide me regarding the order process.`;
     // 3. BRAND LOGO & ARCHITECTURAL VISUAL COMPONENTS
     // ========================================================================
     function UdaanBaseLogo({ lightText = false }) {
+      const [imgError, setImgError] = useState(false);
       return (
         <div className="flex items-center gap-2.5 select-none">
-          <div className="w-10 h-10 rounded-xl bg-[#071B3A] flex items-center justify-center shadow-sm border border-[#1769D2]/30 shrink-0">
-            <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="30" width="28" height="4" rx="1.5" fill="#1769D2" />
-              <path d="M11 30V18L20 11L29 18V30" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M7 19L20 8L33 19" stroke="#F07800" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="20" cy="22" r="2.2" fill="#F07800" />
-            </svg>
-          </div>
+          {!imgError ? (
+            <img
+              src="logo.jpg"
+              alt="UdaanBase Logo"
+              onError={() => setImgError(true)}
+              className="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shadow-sm border border-[#1769D2]/30 shrink-0"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-xl bg-[#071B3A] flex items-center justify-center shadow-sm border border-[#1769D2]/30 shrink-0">
+              <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="30" width="28" height="4" rx="1.5" fill="#1769D2" />
+                <path d="M11 30V18L20 11L29 18V30" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M7 19L20 8L33 19" stroke="#F07800" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="20" cy="22" r="2.2" fill="#F07800" />
+              </svg>
+            </div>
+          )}
           <div className="flex flex-col leading-tight">
             <span className={`text-xl font-extrabold tracking-tight ${lightText ? 'text-white' : 'text-[#071B3A]'}`}>
               Udaan<span className="text-[#1769D2]">Base</span>
